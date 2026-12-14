@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function WaitlistPage() {
+export default function HomePage() {
   return (
     <main className="mx-auto flex w-full max-w-page flex-1 flex-wrap items-center justify-between gap-hero px-gutter pt-hero-top pb-hero-bottom">
       <Hero />

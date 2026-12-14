@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { navLinks, site } from "@/lib/site";
 
+const linkClass = "text-ink-muted transition-colors duration-200 hover:text-accent-ink";
+
 export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-page px-gutter pb-footer">
@@ -11,15 +13,23 @@ export function SiteFooter() {
             © {site.copyrightYear} {site.name}
           </span>
           <nav aria-label="Footer">
-            <ul className="flex gap-4">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-ink-muted transition-colors duration-200 hover:text-accent-ink"
-                  >
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link href={link.href} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

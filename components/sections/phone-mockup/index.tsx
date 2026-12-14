@@ -81,26 +81,27 @@ export function PhoneMockup({ className }: { className?: string }) {
           {/* Dynamic Island */}
           <div className="absolute top-2.75 left-1/2 z-10 h-7.5 w-26 -translate-x-1/2 rounded-island bg-black" />
 
-          {/* Top bar */}
-          <div className="absolute top-15 left-5 flex size-11 items-center justify-center rounded-pill border-control border-line text-mockup-muted">
+          {/* Top bar. Undo is dimmed, as in the app when there's nothing to undo yet. */}
+          <div className="absolute top-15 left-5 flex size-11 items-center justify-center rounded-pill border-control border-outline bg-surface text-ink opacity-40">
             <UndoIcon size={18} strokeWidth={2} />
           </div>
-          <AnimatePresence initial={false}>
-            {phase !== "rest" && (
-              <m.div
-                key={deletingIndex}
-                initial={{ opacity: 0, scale: 0.8, y: 4 }}
-                animate={{ opacity: 1, scale: 1, y: 0, transition: springs.pop }}
-                exit={{ opacity: 0, y: -4, transition: { duration: 0.3, ease: easeOutSoft } }}
-                className="absolute top-8.5 right-5 origin-right rounded-pill bg-accent-soft px-2.5 py-0.75 text-micro font-semibold text-accent-ink"
-              >
-                +{formatMB(deleting.sizeMB)}
-              </m.div>
-            )}
-          </AnimatePresence>
-          <div className="absolute top-14.5 right-5 flex flex-col items-end gap-0.5">
+          {/* To-clear counter: number and label on one baseline, chip pinned above. */}
+          <div className="absolute top-16 right-5 flex items-baseline gap-2">
+            <AnimatePresence initial={false}>
+              {phase !== "rest" && (
+                <m.div
+                  key={deletingIndex}
+                  initial={{ opacity: 0, scale: 0.8, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0, transition: springs.pop }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: 0.3, ease: easeOutSoft } }}
+                  className="absolute -top-6.5 right-0 origin-bottom rounded-pill bg-accent-soft px-2 py-1 text-micro font-semibold text-accent-ink"
+                >
+                  +{formatMB(deleting.sizeMB)}
+                </m.div>
+              )}
+            </AnimatePresence>
             <Counter value={clearedAfter(cycle)} />
-            <span className="text-micro text-ink-muted">to clear</span>
+            <span className="text-caption text-ink-muted tabular-nums">to clear</span>
           </div>
 
           {/* Card stack */}

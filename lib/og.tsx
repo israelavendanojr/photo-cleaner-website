@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { brand } from "@/lib/brand";
-import { OgLogoMark } from "@/lib/og-logo";
 import { site } from "@/lib/site";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -12,12 +11,13 @@ export const ogSize = { width: 1200, height: 630 };
 // Read once at module scope so the image is prerendered at build time.
 // Paths are literal so only these files are traced into the server bundle.
 const dataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
-const [serif, sans, sansBold, sunset, coast] = await Promise.all([
+const [serif, sans, sansBold, sunset, coast, appIcon] = await Promise.all([
   readFile(join(process.cwd(), "assets/fonts/newsreader-500.ttf")),
   readFile(join(process.cwd(), "assets/fonts/inter-400.ttf")),
   readFile(join(process.cwd(), "assets/fonts/inter-600.ttf")),
   readFile(join(process.cwd(), "public/mockup/sunset.png")).then(dataUrl),
   readFile(join(process.cwd(), "public/mockup/coast.png")).then(dataUrl),
+  readFile(join(process.cwd(), "public/bristle-icon.png")).then(dataUrl),
 ]);
 
 const fonts = [
@@ -26,7 +26,7 @@ const fonts = [
   { name: "Inter", data: sansBold, weight: 600, style: "normal" },
 ] as const;
 
-/** Shared social card in the style of the waitlist hero. */
+/** Shared social card in the style of the landing page hero. */
 export function renderOgImage() {
   const card = {
     position: "absolute",
@@ -59,7 +59,8 @@ export function renderOgImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <OgLogoMark size={44} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by next/og, not the DOM */}
+          <img src={appIcon} width={44} height={44} alt="" style={{ borderRadius: 10 }} />
           <span style={{ fontFamily: "Newsreader", fontSize: 40, letterSpacing: "-0.01em" }}>
             {site.name}
           </span>
@@ -106,7 +107,7 @@ export function renderOgImage() {
               alignItems: "center",
               justifyContent: "center",
               gap: 14,
-              background: "rgba(194, 74, 58, 0.25)",
+              background: "rgba(178, 63, 48, 0.25)",
             }}
           >
             <div

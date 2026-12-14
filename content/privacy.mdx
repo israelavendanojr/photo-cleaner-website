@@ -1,35 +1,59 @@
 export const meta = {
   title: "Privacy",
   description: "How Bristle handles your photos and your data.",
-  updated: "2026-11-08",
+  updated: "2026-12-13",
 };
 
-{/* TODO(privacy): Replace all placeholder copy below with the final, reviewed policy before launch. */}
-
-> **TODO: draft.** This page is placeholder copy and is not Bristle's final privacy policy.
-
-Bristle is built so your photo library never leaves your iPhone. This page will explain, in plain language, what that means and what little data we do handle.
+Bristle is built so your photo library stays on your iPhone. This page explains what that means, and the little data we do handle.
 
 ## Your photos
 
-{/* TODO(privacy): Confirm wording with the final app behavior. */}
+Bristle looks at your photos and videos on your iPhone. They're never uploaded, and there's no account to make. What you keep, skip or put in the bin is stored only on your iPhone.
 
-Photos are sorted on-device. Nothing is uploaded, and there's no account to make. Nothing is deleted until you confirm it, and deleted photos stay in Recently Deleted for 30 days.
+Nothing is deleted until you confirm it. Deleted photos go to Recently Deleted in the Photos app, where you can restore them for 30 days.
 
-## The waitlist
+## Place names
 
-{/* TODO(privacy): Name the email provider and retention period once the backend exists. */}
+To show where a photo was taken, Bristle asks Apple for the place's name. It sends a location rounded to about a kilometer, never the photo's exact spot. Apple handles that request under its own privacy policy.
 
-If you join the waitlist, we keep your email address so we can send one email when Bristle is ready. We don't use it for anything else, and we don't share or sell it.
+## Anonymous usage data
 
-## Analytics
+Bristle sends anonymous usage counts to PostHog, an analytics service in the US. They help us see what works and what doesn't. Examples: which onboarding steps get finished, how many photos are reviewed in a session, how much space is freed, which features are used, the rough size of the library (as a range), and whether you're on the free or paid plan. Each count also includes basic device details: iPhone model, iOS and app version, language, and screen size.
 
-{/* TODO(privacy): Update this section if analytics is added (e.g. Vercel Analytics after deploying). */}
+These counts are tied to a random ID that Bristle creates. That ID isn't linked to your name, email, Apple Account or phone number.
 
-This website doesn't use analytics or tracking cookies.
+We never send your photos or videos, thumbnails, file names, dates, places, faces, or anything you type. Your IP address isn't stored, and it isn't used to work out where you are. We don't use this data for ads, we don't track you across other apps or websites, and we don't sell it. PostHog keeps it for up to one year.
+
+Usage data is on by default. To turn it off, open Bristle's Settings and switch off **Share usage data**. It stops right away. Because the data isn't linked to you, we can't find or delete one person's data.
+
+## Purchases
+
+Purchases go through Apple. We never see your payment details. Bristle only learns which plan you have, and that goes into the usage data above.
+
+## Reminders
+
+If you turn on reminders, Bristle schedules them on your iPhone. You can turn them off in Bristle's Settings or in iOS Settings.
+
+## Beta testing
+
+If you test Bristle through TestFlight, Apple may share crash reports, feedback you choose to send, and basic tester details with us, under Apple's TestFlight terms.
+
+## Emails to support
+
+If you email us, we keep the conversation so we can help you. Ask us any time and we'll delete it.
+
+## This website
+
+This website uses Vercel Web Analytics to count page views. It doesn't use cookies, doesn't identify you, and has no forms. Our hosting and network providers process standard request data, like IP addresses, to deliver the site and protect it from abuse.
+
+## Children
+
+Bristle isn't directed at children under 13, and we don't knowingly collect data from them.
+
+## Changes
+
+If this policy changes, we'll update it here and change the date at the top.
 
 ## Contact
 
-{/* TODO(privacy): Confirm the contact address before launch. */}
-
-Questions about privacy? Email [support@getbristle.app](mailto:support@getbristle.app) or visit [Support](/support).
+Questions about privacy? Email [support@getbristle.app](mailto:support@getbristle.app).

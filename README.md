@@ -1,11 +1,13 @@
 # Bristle — marketing site
 
-Marketing site for **Bristle**, an iOS photo-cleaning app. Today it's an email
-waitlist page (backed by Supabase, protected by Cloudflare Turnstile) plus
-`/privacy` and `/support`. Later it will host the post-launch landing page.
+Marketing site for **Bristle**, an iOS photo-cleaning app, now in public beta.
+The landing page sends people to the TestFlight public link (with a QR code on
+wide screens), and the site hosts `/privacy` and `/support`, which the app
+links to from Settings. It has no backend, collects nothing through forms, and
+builds with no environment variables. Vercel Web Analytics counts page views.
 
 Built with Next.js 16 (App Router, Cache Components), TypeScript (strict),
-Tailwind CSS v4, Motion, Zod and MDX.
+Tailwind CSS v4, Motion and MDX.
 
 ## Local setup
 
@@ -13,8 +15,7 @@ Requires Node 20+ and pnpm 10.
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then fill it in, see "Backend setup"
-pnpm dev                     # http://localhost:3000
+pnpm dev    # http://localhost:3000
 ```
 
 ## Scripts
@@ -35,37 +36,30 @@ pnpm dev                     # http://localhost:3000
 ```
 app/
   layout.tsx            Root layout: fonts, header, footer, site-wide metadata
-  page.tsx              Waitlist page (/)
+  page.tsx              Landing page (/)
   privacy/page.tsx      /privacy (renders content/privacy.mdx)
   support/page.tsx      /support (renders content/support.mdx)
-  api/join/route.ts     POST: waitlist signup (honeypot, timing, Turnstile, Supabase insert)
-  api/keepalive/route.ts GET: daily cron ping so Supabase doesn't pause the project
   globals.css           Design tokens (@theme) and base styles
   opengraph-image.tsx   Social share image (next/og), shared by all routes
-  icon.svg, apple-icon.tsx, robots.ts, sitemap.ts
+  icon.png, apple-icon.png  The app icon (favicon, Apple touch icon)
+  robots.ts, sitemap.ts
 components/
-  ui/                   Primitives: Button, Input, Card, Badge, Logo, Prose, Reveal, icons
-  sections/             Page sections: SiteHeader, SiteFooter, Hero, WaitlistForm,
-                        SuccessPill, TrustCard, ContentPage, PhoneMockup/
+  ui/                   Primitives: Button, Card, Badge, Logo, Prose, Reveal, icons
+  sections/             Page sections: SiteHeader, SiteFooter, Hero, BetaCta,
+                        TrustCard, ContentPage, PhoneMockup/
   motion-provider.tsx   LazyMotion + reduced-motion config
 content/                MDX copy for content pages (edit text here)
 lib/
-  waitlist.ts           joinWaitlist(): the only waitlist API the UI uses
-  validation.ts         Zod email schema (+ server-side normalization)
-  env.ts                Validated server env (server-only)
-  env-client.ts         Validated public env (Turnstile site key)
-  supabase-server.ts    Supabase client with the secret key (server-only)
-  turnstile.ts          verifyTurnstile(): Cloudflare siteverify (server-only)
-  log.ts                maskEmail() for logs (server-only)
-  site.ts               Name, URL, support email, footer links
+  site.ts               Name, URL, TestFlight link, support email, footer links
   content.ts            ContentMeta type + metadata helper for MDX pages
   brand.ts              Raw brand colors for next/og and <meta theme-color>
-  og.tsx, og-logo.tsx   Share-image rendering
+  og.tsx                Share-image rendering
   motion.ts             Easing, springs and stagger timing
+public/
+  bristle-icon.png      The app icon at 512 px (header and share image)
+  beta-qr.svg           QR code for the TestFlight link (see below)
+  mockup/               Photos used by the phone mockup and share image
 assets/fonts/           TTFs used only by generated images (OFL, see LICENSE.md)
-design/                 Approved reference from Claude Design (not shipped)
-supabase/migrations/    SQL for the waitlist table
-vercel.json             Daily cron for /api/keepalive
 ```
 
 ### Design tokens
@@ -74,74 +68,25 @@ All colors, type sizes, radii, shadows and named spacing live in the `@theme`
 block of `app/globals.css` and are used through Tailwind utilities
 (`bg-canvas`, `text-ink-muted`, `shadow-card`, `h-control`…). Don't hard-code
 values in components. If a value is missing, add a token. `lib/brand.ts`
-mirrors the few colors needed outside CSS.
+mirrors the few colors needed outside CSS. Colors follow the light theme in the
+app's `DESIGN.md`; when the app's palette changes, update both files together.
 
-## How a signup works
+### App icon and QR code
 
-```
-WaitlistForm → joinWaitlist() (lib/waitlist.ts) → POST /api/join → Supabase
-```
+The icon comes from the app repo's
+`Assets.xcassets/AppIcon.appiconset/Bristle-Icon.png` (1024 px), resized with
+`sips -Z <size>` into `public/bristle-icon.png` (512), `app/apple-icon.png`
+(180) and `app/icon.png` (48).
 
-The browser never talks to Supabase; only the server uses the secret key.
-`POST /api/join` takes `{ email, honeypot, elapsedMs, turnstileToken }` and:
-
-1. Honeypot filled, or submitted under 2s after the form mounted → returns
-   normal success and saves nothing.
-2. Verifies the Turnstile token. Rejected → `403 verification_failed`. If
-   Cloudflare is unreachable it fails open (logs a warning, allows the signup).
-3. Validates and normalizes the email (trim, lowercase, max 254) →
-   `400 invalid_email` if bad.
-4. Inserts it. A duplicate is treated as success, and the response is identical
-   for new and existing emails so it never reveals who is on the list.
-
-Unexpected errors return `500 unknown`. Logs never contain full emails.
-
-On the client, the Turnstile widget (Managed mode) takes no space unless
-Cloudflare asks for a click. Tokens are single use, so the widget resets after
-every attempt. If it errors or hasn't produced a token after ~8s, the form
-submits anyway (the server then decides).
-
-## Backend setup
-
-### 1. Supabase
-
-Create a project, then run `supabase/migrations/0001_waitlist.sql` in the SQL
-editor. It creates `public.waitlist` with RLS on and no access for `anon` or
-`authenticated`, so only the secret key (`service_role`) can read or insert.
-
-Free projects pause after a week without activity. The daily cron below keeps
-it awake.
-
-### 2. Cloudflare Turnstile
-
-In the Cloudflare dashboard → Turnstile, add a widget in **Managed** mode with
-`localhost` as a hostname. After deploying, add the production domain (and any
-Vercel preview domains you want to test on) to the widget's hostnames, or the
-widget will error there.
-
-### 3. Environment variables
-
-All variables are listed in `.env.example` with where each comes from.
-
-- **Locally:** copy it to `.env.local` and fill it in. To skip the real widget,
-  use Cloudflare's always-pass test keys (in `.env.example`).
-- **Vercel:** Project → Settings → Environment Variables, same names. Use the
-  real Turnstile keys for Production. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is baked
-  in at build time, so redeploy after changing it.
-
-Server variables are validated on first use: a missing one makes the API fail
-fast with a message naming it.
-
-### 4. Cron
-
-`vercel.json` schedules `GET /api/keepalive` daily (the Hobby plan allows one
-run per day). It runs a trivial query and requires
-`Authorization: Bearer $CRON_SECRET`, which Vercel Cron sends automatically
-when `CRON_SECRET` is set in the project. To test it:
+`public/beta-qr.svg` was generated once, in the brand's ink on surface:
 
 ```bash
-curl -H "Authorization: Bearer $CRON_SECRET" https://<your-domain>/api/keepalive
+pnpm dlx qrcode -t svg -d 1f1b18ff -l fffdf9ff -m 4 -o public/beta-qr.svg \
+  "https://testflight.apple.com/join/pY3we6xZ"
 ```
+
+If the TestFlight link changes, update `site.testflightUrl` in `lib/site.ts`,
+regenerate the QR code, and scan it with an iPhone.
 
 ## Adding a content page
 
@@ -154,18 +99,13 @@ touching components. To add one, e.g. `/press`:
    the import and path.
 3. Add it to `navLinks` in `lib/site.ts` (footer) and to `app/sitemap.ts`.
 
-Placeholder copy is marked with a visible `> **TODO: draft.**` callout and
-`{/* TODO(…) */}` comments. Remove both before launch.
+Keep every claim on `/privacy` and `/support` in line with the app's code.
 
-## Before launch
+## Before the App Store launch
 
-- Confirm the production domain in `lib/site.ts` (`url`). It feeds canonical
-  URLs, Open Graph, robots.txt and the sitemap.
-- Replace the TODO copy in `content/privacy.mdx` and `content/support.mdx`.
-- Add the production domain to the Turnstile widget's hostnames and set all
-  env vars in Vercel (see "Backend setup").
-- If analytics is added (e.g. Vercel Analytics once deployed), update the
-  Analytics section of the privacy page.
+- Swap the TestFlight CTA for the App Store link once the app has an App Store
+  ID.
+- Recheck `/privacy` against the app: analytics events, SDKs and settings.
 
 ## Notes
 
@@ -173,7 +113,7 @@ Placeholder copy is marked with a visible `> **TODO: draft.**` callout and
   Elsewhere they fall back to Newsreader and Inter, loaded with `next/font`
   and not preloaded, since Apple devices never need them.
 - **Motion:** the page-load entrance is pure CSS, so it paints before
-  hydration. The phone loop and form transitions use Motion via `LazyMotion`.
+  hydration. The phone loop uses Motion via `LazyMotion`.
   Everything respects `prefers-reduced-motion`.
 - **Lighthouse** (local production build, simulated mobile / desktop):
   95+ in every category on all routes.
