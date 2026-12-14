@@ -7,9 +7,9 @@ export const brand = {
   canvas: "#faf7f2",
   surface: "#fffdf9",
   ink: "#1f1b18",
-  inkMuted: "#6f665f",
-  line: "#e9e3db",
-  accent: "#c24a3a",
+  inkMuted: "#5f5750",
+  line: "#ddd5c9",
+  accent: "#b23f30",
   accentSoft: "#f5e4df",
   shadow: "rgba(74, 56, 43, 0.14)",
 } as const;

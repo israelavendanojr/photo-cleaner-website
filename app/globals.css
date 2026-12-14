@@ -2,7 +2,7 @@
 
 /*
  * Bristle design tokens.
- * Extracted from design/Bristle Waitlist.html. Components use these through
+ * Colors follow the light theme in the app's DESIGN.md. Components use these through
  * Tailwind utilities (bg-canvas, text-ink-muted, shadow-card, rounded-pill…);
  * never hard-code a value that belongs here.
  */
@@ -12,13 +12,17 @@
   --color-canvas: #faf7f2;
   --color-surface: #fffdf9;
   --color-ink: #1f1b18;
-  /* Design uses #8A817A; darkened to pass WCAG AA (5.25:1 on canvas). */
-  --color-ink-muted: #6f665f;
-  --color-line: #e9e3db;
-  --color-accent: #c24a3a;
+  /* App `secondary`: 6.63:1 on canvas. */
+  --color-ink-muted: #5f5750;
+  --color-line: #ddd5c9;
+  /* App `outline`: rings on outlined controls. */
+  --color-outline: #cfc6b9;
+  /* App `brick` / `brickFill`. */
+  --color-accent: #b23f30;
+  /* App `brickTint`. */
   --color-accent-soft: #f5e4df;
-  /* Accent text on accent-soft (4.95:1). */
-  --color-accent-ink: #a93f30;
+  /* Brick as text: 5.39:1 on canvas, 5.67:1 on surface, 4.67:1 on accent-soft. */
+  --color-accent-ink: #b23f30;
   --color-white: #ffffff;
   --color-black: #000000;
   --color-transparent: transparent;
@@ -30,7 +34,7 @@
   /* Icons only; mockup text uses ink-muted / accent-ink to pass contrast. */
   --color-mockup-muted: #8a817a;
   --color-photo-scrim: rgb(31 27 24 / 0.85);
-  --color-delete-tint: rgb(194 74 58 / 0.25);
+  --color-delete-tint: rgb(178 63 48 / 0.25);
 
   /* Type scale */
   --text-*: initial;

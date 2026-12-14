@@ -107,7 +107,7 @@ export function renderOgImage() {
               alignItems: "center",
               justifyContent: "center",
               gap: 14,
-              background: "rgba(194, 74, 58, 0.25)",
+              background: "rgba(178, 63, 48, 0.25)",
             }}
           >
             <div
