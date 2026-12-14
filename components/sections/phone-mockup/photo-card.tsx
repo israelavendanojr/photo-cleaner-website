@@ -41,7 +41,7 @@ export function PhotoFace({ photo, preload }: { photo: MockPhoto; preload?: bool
 export function DeleteStamp({ sizeMB }: { sizeMB: number }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-delete-tint">
-      <div className="flex size-21 items-center justify-center rounded-pill bg-accent text-white shadow-photo">
+      <div className="flex size-21 items-center justify-center rounded-pill bg-accent text-white shadow-app-card">
         <TrashIcon size={36} strokeWidth={2} />
       </div>
       <span className="rounded-pill bg-surface px-4 py-1.5 text-control font-semibold text-accent">

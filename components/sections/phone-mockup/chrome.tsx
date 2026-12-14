@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { ArrowUpIcon, CheckIcon, FeedIcon, LibraryIcon, TrashIcon } from "@/components/ui/icons";
+import { ArrowUpIcon, CheckIcon, TrashIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-/** Delete / Later / Keep buttons under the card stack. */
+/** Delete / Later / Keep buttons under the card stack, as the app's CircleActionButton draws them. */
 export function ActionBar() {
   return (
     <div className="absolute inset-x-0 top-146 flex items-start justify-center gap-7">
@@ -12,12 +12,12 @@ export function ActionBar() {
       </ActionButton>
       <ActionButton
         label="Later"
-        raised
-        className="size-13 border-control border-line bg-surface text-ink"
+        lowered
+        className="size-13 border-control border-outline bg-surface text-ink"
       >
         <ArrowUpIcon size={20} strokeWidth={1.9} />
       </ActionButton>
-      <ActionButton label="Keep" className="size-17 border-control border-line bg-surface text-ink">
+      <ActionButton label="Keep" className="size-17 bg-ink text-white">
         <CheckIcon size={26} strokeWidth={1.9} />
       </ActionButton>
     </div>
@@ -27,18 +27,18 @@ export function ActionBar() {
 function ActionButton({
   label,
   className,
-  raised = false,
+  lowered = false,
   children,
 }: {
   label: string;
   /** Size and colors of the circle. */
   className: string;
-  /** Smaller center button sits slightly lower, as in the app. */
-  raised?: boolean;
+  /** The smaller center button sits 8 px lower, as in the app. */
+  lowered?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col items-center gap-1.5", raised && "mt-2")}>
+    <div className={cn("flex flex-col items-center gap-1.5", lowered && "mt-2")}>
       <div className={cn("flex items-center justify-center rounded-pill", className)}>
         {children}
       </div>
@@ -47,16 +47,14 @@ function ActionButton({
   );
 }
 
-/** Feed / Library pill tab bar. */
+/** Feed / Library pill tab bar: text only, as the app's PillTabBar draws it. */
 export function TabBar() {
   return (
-    <div className="absolute bottom-6.5 left-1/2 flex -translate-x-1/2 gap-1 rounded-pill border border-line bg-surface p-1.5 shadow-card">
-      <div className="flex h-12 items-center gap-2 rounded-pill bg-ink px-5 text-body font-semibold text-white">
-        <FeedIcon size={20} />
+    <div className="absolute bottom-6.5 left-1/2 flex -translate-x-1/2 gap-1 rounded-pill border border-line bg-surface p-1.5 shadow-app-soft">
+      <div className="flex h-12 items-center rounded-pill bg-ink px-5.5 text-body font-semibold text-white">
         Feed
       </div>
-      <div className="flex h-12 items-center gap-2 rounded-pill px-5 text-body font-semibold text-ink-muted">
-        <LibraryIcon size={20} />
+      <div className="flex h-12 items-center rounded-pill px-5.5 text-body font-semibold text-ink-muted">
         Library
       </div>
     </div>

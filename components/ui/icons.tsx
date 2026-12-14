@@ -77,34 +77,3 @@ export function ArrowUpIcon(props: IconProps) {
     </Stroke>
   );
 }
-
-export function LibraryIcon(props: IconProps) {
-  return (
-    <Stroke {...props}>
-      <rect x="7" y="7" width="14" height="13" rx="2.5" />
-      <path d="M3.5 16V5.5a2 2 0 0 1 2-2H17" />
-      <path d="m9 17.5 3.2-3.6 2.3 2.4 1.6-1.6 2.9 2.8" />
-    </Stroke>
-  );
-}
-
-export function FeedIcon({ size = 24, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    >
-      <rect x="4" y="8" width="16" height="13" rx="3" fill="currentColor" />
-      <path
-        d="M6.5 5.2h11M8.5 2.6h7"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
