@@ -14,5 +14,3 @@ export const springs = {
   /** Small UI pops (badges, check marks). */
   pop: { type: "spring", stiffness: 420, damping: 26 },
 } satisfies Record<string, Transition>;
-
-export const fade: Transition = { duration: 0.35, ease: easeOutSoft };

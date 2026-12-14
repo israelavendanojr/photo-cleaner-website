@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/ui/reveal";
 
+import { BetaCta } from "./beta-cta";
 import { TrustCard } from "./trust-card";
-import { WaitlistForm } from "./waitlist-form";
 
 export function Hero() {
   return (
@@ -13,11 +13,12 @@ export function Hero() {
       </Reveal>
       <Reveal order={1}>
         <p className="mt-6 max-w-lead text-lead text-ink-muted">
-          Delete, trim, and compress the things taking too much room. Already cleanly sorted for you.
+          Delete, trim, and compress the things taking too much room. Already cleanly sorted for
+          you.
         </p>
       </Reveal>
       <Reveal order={2} className="mt-form">
-        <WaitlistForm />
+        <BetaCta />
       </Reveal>
       <Reveal order={3} className="mt-trust">
         <TrustCard />
