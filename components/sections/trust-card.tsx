@@ -14,12 +14,12 @@ const points: TrustPoint[] = [
   {
     icon: LockIcon,
     title: "Private by design",
-    body: "Your photos never leave your iPhone. No account needed. We only collect anonymous usage counts, and you can turn those off.",
+    body: "Your photos never leave your iPhone. No account needed.",
   },
   {
     icon: TagIcon,
     title: "Free to try",
-    body: "Unlock everything with a one-time purchase, or monthly.",
+    body: "Unlock everything with a one-time purchase",
   },
 ];
 
