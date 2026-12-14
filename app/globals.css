@@ -74,6 +74,8 @@
   --radius-device: 3.75rem;
   --radius-island: 1.25rem;
   --radius-bar: 0.1875rem;
+  /* iOS-style app icon corners (about 22% of the side). */
+  --radius-app-icon: 22%;
 
   /* Shadows: all derived from a warm brown, rgb(74 56 43). */
   --shadow-*: initial;
