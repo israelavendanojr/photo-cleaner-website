@@ -26,7 +26,7 @@ const inter = Inter({
   preload: false,
 });
 
-const defaultTitle = `${site.name} — Join the waitlist`;
+const defaultTitle = `${site.name} — Free up your iPhone storage`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

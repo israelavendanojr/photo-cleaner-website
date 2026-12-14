@@ -80,6 +80,8 @@
   --radius-bar: 0.1875rem;
   /* iOS-style app icon corners (about 22% of the side). */
   --radius-app-icon: 22%;
+  /* Stays inside the QR code's quiet zone. */
+  --radius-qr: 0.75rem;
 
   /* Shadows: all derived from a warm brown, rgb(74 56 43). */
   --shadow-*: initial;
